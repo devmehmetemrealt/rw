@@ -19,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Açılışta openbox ve taskbar (tint2) otomatik başlasın
-RUN mkdir -p /root/.config/openbox && \
+RUN mkdir -p /root/.config/openbox /root/.vnc && \
     printf 'tint2 &\nxterm &\nexec openbox-session\n' > /root/.vnc/xstartup && \
     chmod +x /root/.vnc/xstartup
 
