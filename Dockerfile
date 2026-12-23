@@ -11,7 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     nano \
     python3 \
     tmux \
+    ttyd \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /data
-CMD ["sleep", "infinity"]
+CMD ["sh", "-c", "ttyd -p 7681 -c admin:GucluSifre123! -W bash"]
