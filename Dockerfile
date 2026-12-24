@@ -20,4 +20,6 @@ RUN mkdir -p /root/.vnc && \
     chmod +x /root/.vnc/xstartup
 
 WORKDIR /data
-CMD ["sh", "-c", "vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes None && websockify --web=/usr/share/novnc/ 6080 localhost:5901"]
+RUN mkdir -p /root/.vnc && \
+    printf '#!/bin/sh\nexport DISPLAY=:1\nunset SESSION_MANAGER DBUS_SESSION_BUS_ADDRESS\nexec dbus-run-session -- startxfce4\n' > /root/.vnc/xstartup && \
+    chmod +x /root/.vnc/xstartup
