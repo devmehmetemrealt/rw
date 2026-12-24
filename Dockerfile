@@ -9,12 +9,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     dbus-x11 \
     novnc \
+    tigervnc-common \
     tigervnc-standalone-server \
     websockify \
     xfce4 \
     xfce4-terminal \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
-
+    
 RUN mkdir -p /root/.vnc && \
     printf '#!/bin/sh\nexport DISPLAY=:1\nunset SESSION_MANAGER DBUS_SESSION_BUS_ADDRESS\nexec dbus-run-session -- startxfce4\n' > /root/.vnc/xstartup && \
     chmod +x /root/.vnc/xstartup
