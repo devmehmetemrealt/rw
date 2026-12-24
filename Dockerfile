@@ -8,20 +8,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     dbus-x11 \
-    feh \
-    git \
     novnc \
-    openbox \
     tigervnc-standalone-server \
-    tint2 \
     websockify \
-    xterm \
-    && rm -rf /var/lib/apt/lists/*
+    xfce4 \
+    xfce4-terminal \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
-# Açılışta openbox ve taskbar (tint2) otomatik başlasın
-RUN mkdir -p /root/.config/openbox /root/.vnc && \
-    printf 'tint2 &\nxterm &\nexec openbox-session\n' > /root/.vnc/xstartup && \
+RUN mkdir -p /root/.vnc && \
+    printf '#!/bin/sh\nexport DISPLAY=:1\nstartxfce4 &\n' > /root/.vnc/xstartup && \
     chmod +x /root/.vnc/xstartup
 
 WORKDIR /data
-CMD ["sh", "-c", "mkdir -p /root/.vnc && vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes None && websockify --web=/usr/share/novnc/ 6080 localhost:5901"]
+CMD ["sh", "-c", "vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes None && websockify --web=/usr/share/novnc/ 6080 localhost:5901"]
