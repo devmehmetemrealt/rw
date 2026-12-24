@@ -20,4 +20,4 @@ RUN mkdir -p /root/.vnc && \
     chmod +x /root/.vnc/xstartup
 
 WORKDIR /data
-CMD ["sh", "-c", "vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes None -localhost no && websockify --web=/usr/share/novnc/ 6080 localhost:5901 & wait"]
+CMD ["sh", "-c", "mkdir -p /root/.vnc && printf '%s\n' \"$VNC_PASSWORD\" | vncpasswd -f > /root/.vnc/passwd && chmod 600 /root/.vnc/passwd && vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes VncAuth -localhost no && websockify --web=/usr/share/novnc/ 6080 localhost:5901 & wait"]
