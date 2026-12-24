@@ -23,4 +23,4 @@ RUN mkdir -p /root/.vnc && \
     chmod +x /root/.vnc/xstartup
 
 WORKDIR /data
-CMD ["sh", "-c", "microsocks -i 0.0.0.0 -p 1080 -u kullanici -P proxy61 & vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes VncAuth -localhost no && websockify --web=/usr/share/novnc/ 6080 localhost:5901 & wait"]
+CMD ["sh", "-c", "mkdir -p /root/.vnc && printf '%s\n' 'sifre123' | vncpasswd -f > /root/.vnc/passwd && chmod 600 /root/.vnc/passwd && microsocks -i 0.0.0.0 -p 1080 -u kullanici -P sifre123 & vncserver :1 -geometry 1280x720 -depth 24 -SecurityTypes VncAuth -localhost no && websockify --web=/usr/share/novnc/ 6080 localhost:5901 & wait"]
